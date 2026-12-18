@@ -54,6 +54,9 @@ In MAME, the stick and buttons are mapped under Tab > Input Settings.
 - A line's length is its y,x step times the scale in `VIA_t1_cnt_lo`.
 - The Makefile passes `--6809` to `lwasm`. Without it, 6309 instructions build
   fine and crash on the console.
+- Keep the `setdp $D0` line in `main.asm`. Without it, `lwasm` assumes page 0 and
+  a `jsr` to a label below `$0100` jumps to the wrong place. If you call
+  `DP_to_C8`, write `setdp $C8` after it, and `setdp $D0` once you switch back.
 - The Makefile stops if the ROM is over 32 KB.
 
 ## License

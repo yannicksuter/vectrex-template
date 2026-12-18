@@ -7,6 +7,7 @@ SPEED   equ     2               ; ship units per frame
 LIMIT   equ     80              ; how far the ship may go from the centre
 
         org     $0000
+        setdp   $D0             ; tell lwasm that DP is $D0 while we draw
 
 ; Cartridge header, read by the BIOS at power-on
         fcc     "g GCE 2026"    ; must start with "g GCE ", then any year
