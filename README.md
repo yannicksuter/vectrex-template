@@ -57,6 +57,8 @@ In MAME, the stick and buttons are mapped under Tab > Input Settings.
 - Keep the `setdp $D0` line in `main.asm`. Without it, `lwasm` assumes page 0 and
   a `jsr` to a label below `$0100` jumps to the wrong place. If you call
   `DP_to_C8`, write `setdp $C8` after it, and `setdp $D0` once you switch back.
+- The BIOS text routines cannot print a single character: it comes out wrong and
+  takes half a frame. Put a blank in front.
 - The Makefile stops if the ROM is over 32 KB.
 
 ## License
